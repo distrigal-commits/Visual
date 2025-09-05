@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirección, Departamento o Unidad Sostenible</title>
+  <style>
+    body {font-family: Arial; background:#f0f2f5; display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0;}
+    .container {background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); width:500px; text-align:center;}
+    textarea {width:100%; height:100px; margin-bottom:15px; padding:10px; border-radius:6px; border:1px solid #ccc; resize:none;}
+    label {display:block; margin-bottom:15px;}
+    button {background:#007bff; color:white; padding:12px 20px; border:none; border-radius:6px; cursor:pointer; font-size:16px; transition:0.3s;}
+    button:disabled {background:#999; cursor:not-allowed;}
+    iframe {width:100%; height:300px; border:1px solid #ccc; margin-bottom:20px; border-radius:6px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Dirección, Departamento o Unidad Sostenible</h2>
+
+    <h3>Documento recibido</h3>
+    <iframe src="documento_escaneado.pdf"></iframe>
+
+    <textarea id="comentario" placeholder="Escribe tu comentario..."></textarea>
+    <label>
+      <input type="checkbox" id="revisado"> He revisado la información
+    </label>
+    <button id="enviar" disabled>Enviar a Técnico de Centro de Costos</button>
+  </div>
+
+  <script>
+    const checkbox = document.getElementById('revisado');
+    const boton = document.getElementById('enviar');
+    checkbox.addEventListener('change', () => { boton.disabled = !checkbox.checked; });
+    boton.addEventListener('click', () => { window.location.href = "centro_costos.html"; });
+  </script>
+</body>
+</html>
+ 
+<style>
+    /* Estilos generales para el cuerpo de la página */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f4f7; /* Un gris azulado muy claro para un fondo suave */
+        
+        /* Líneas agregadas para la imagen de fondo */
+        background-image: url("Logo\ CONADI.png"); /* Ruta a la imagen */
+        background-repeat: no-repeat; /* Evita que la imagen se repita */
+        background-size: 1000px; /* Ajusta la imagen para cubrir todo el fondo */
+        background-position: center; /* Centra la imagen */
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 20vh;
+        margin: 0;
+    }
+
+    /* Contenedor principal del formulario */
+    .container {
+        /* Se añade un fondo blanco semi-transparente para que la imagen se vea a través */
+        background-color: rgba(255, 255, 255, 0.8); 
+        padding: 60px; 
+        border-radius: 18px; 
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+        text-align: center;
+        width: 400px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .container:hover {
+        transform: translateY(-8px);
+    }
+
+    /* Estilo para el título del formulario */
+    .container h2 {
+        margin-bottom: 40px; 
+        color: #3b5998; 
+        font-size: 2.5em; 
+        font-weight: 600;
+    }
+
+    /* Estilo para los campos de entrada de texto y contraseña */
+    .container input[type="text"],
+    .container input[type="password"] {
+        width: 100%;
+        padding: 18px; 
+        margin-bottom: 25px; 
+        border: 2px solid #e1e8ed; 
+        border-radius: 10px; 
+        box-sizing: border-box;
+        font-size: 1.2em;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .container input[type="text"]:focus,
+    .container input[type="password"]:focus {
+        border-color: #5d6d7e; 
+        outline: none;
+        box-shadow: 0 0 8px rgba(93, 109, 126, 0.3);
+    }
+
+    /* Estilo para el botón de Entrar */
+    .container button {
+        width: 100%;
+        padding: 20px; 
+        background-color: #4CAF50;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.5em; 
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .container button:hover {
+        background-color: #43a047; 
+        transform: scale(1.02);
+    }
+
+    /* Estilo para el mensaje de error */
+    .error-message {
+        color: #e74c3c; 
+        margin-top: 20px;
+        visibility: hidden;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+</style>
